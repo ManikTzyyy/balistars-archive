@@ -16,7 +16,7 @@ const getUsers = async ({ page = 1, limit = 10, search = "" } = {}) => {
     );
   }
 
-  console.log(conditions)
+  console.log(conditions);
 
   const data = await db
     .select({
@@ -76,12 +76,7 @@ const updateUsers = async (id, body) => {
   const result = await db
     .update(users)
     .set(body)
-    .where(
-      and(
-        eq(users.id, id),
-        isNull(users.isDelete),
-      ),
-    )
+    .where(and(eq(users.id, id), isNull(users.isDelete)))
     .returning({
       id: users.id,
       name: users.name,
@@ -92,4 +87,20 @@ const updateUsers = async (id, body) => {
   return result[0] ?? null;
 };
 
-export { getUsers, createUsers, updateUsers };
+const deleteUsers = async (id) => {
+  const result = await db
+    .update(users)
+    .set({
+      isDelete: new Date(),
+    })
+    .where(and(eq(users.id, id), isNull(users.isDelete)))
+    .returning({
+      id: users.id,
+      name: users.name,
+      username: users.username,
+      roleId: users.roleId,
+    });
+  return result[0];
+};
+
+export { getUsers, createUsers, updateUsers, deleteUsers };
