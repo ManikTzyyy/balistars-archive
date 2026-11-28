@@ -1,6 +1,6 @@
 import { db } from "@/db";
-import { users } from "@/db/schema";
-import { isNull, desc, or, ilike } from "drizzle-orm";
+import { users, roles } from "@/db/schema";
+import { isNull, desc, or, ilike, eq, and } from "drizzle-orm";
 
 const getUsers = async ({ page = 1, limit = 10, search = "" } = {}) => {
   const offset = (page - 1) * limit;
@@ -11,25 +11,27 @@ const getUsers = async ({ page = 1, limit = 10, search = "" } = {}) => {
     conditions.push(
       or(
         ilike(users.name, `%${search}%`),
-        ilike(users.username, `%${search}%`)
-      )
+        ilike(users.username, `%${search}%`),
+      ),
     );
   }
+
+  console.log(conditions)
 
   const data = await db
     .select({
       id: users.id,
       name: users.name,
       username: users.username,
-      roleId: users.roleId,
+      role: {
+        id: roles.id,
+        name: roles.name,
+      },
       isDelete: users.isDelete,
     })
     .from(users)
-    .where(
-      conditions.length > 1
-        ? conditions[0] && conditions[1]
-        : conditions[0]
-    )
+    .leftJoin(roles, eq(users.roleId, roles.id))
+    .where(and(...conditions))
     .orderBy(desc(users.id))
     .limit(limit + 1)
     .offset(offset);
@@ -51,4 +53,23 @@ const getUsers = async ({ page = 1, limit = 10, search = "" } = {}) => {
   };
 };
 
-export { getUsers };
+const createUsers = async (body) => {
+  const result = await db
+    .insert(users)
+    .values({
+      name: body.name,
+      username: body.username,
+      password: body.password,
+      roleId: body.roleId,
+    })
+    .returning({
+      id: users.id,
+      name: users.name,
+      username: users.username,
+      roleId: users.roleId,
+    });
+
+  return result[0];
+};
+
+export { getUsers, createUsers };
