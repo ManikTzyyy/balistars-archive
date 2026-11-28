@@ -1,9 +1,18 @@
-import { pgTable, uuid, varchar, date, boolean } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  uuid,
+  varchar,
+  date,
+  boolean,
+  timestamp,
+} from "drizzle-orm/pg-core";
 // DEPARTMENTS
 export const departments = pgTable("departments", {
   id: uuid("id").defaultRandom().primaryKey(),
   name: varchar("name").notNull(),
-  isDelete: date("is_delete", { mode: "string" }),
+  isDelete: timestamp("is_delete", {
+    withTimezone: true,
+  }),
 });
 
 // EMPLOYEES
@@ -19,14 +28,18 @@ export const employees = pgTable("employees", {
     .references(() => departments.id),
   dateJoin: date("date_join", { mode: "string" }),
   status: boolean("status").default(true),
-  isDelete: varchar("is_delete"),
+  isDelete: timestamp("is_delete", {
+    withTimezone: true,
+  }),
 });
 
 // ROLES
 export const roles = pgTable("roles", {
   id: uuid("id").defaultRandom().primaryKey(),
   name: varchar("name").notNull(),
-  isDelete: date("is_delete", { mode: "string" }),
+  isDelete: timestamp("is_delete", {
+    withTimezone: true,
+  }),
 });
 
 // USERS
@@ -36,5 +49,7 @@ export const users = pgTable("users", {
   username: varchar("username").notNull(),
   password: varchar("password"),
   roleId: uuid("role_id").references(() => roles.id),
-  isDelete: date("is_delete", { mode: "string" }),
+  isDelete: timestamp("is_delete", {
+    withTimezone: true,
+  }),
 });
