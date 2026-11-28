@@ -72,4 +72,24 @@ const createUsers = async (body) => {
   return result[0];
 };
 
-export { getUsers, createUsers };
+const updateUsers = async (id, body) => {
+  const result = await db
+    .update(users)
+    .set(body)
+    .where(
+      and(
+        eq(users.id, id),
+        isNull(users.isDelete),
+      ),
+    )
+    .returning({
+      id: users.id,
+      name: users.name,
+      username: users.username,
+      roleId: users.roleId,
+    });
+
+  return result[0] ?? null;
+};
+
+export { getUsers, createUsers, updateUsers };
