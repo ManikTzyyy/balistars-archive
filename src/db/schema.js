@@ -5,6 +5,7 @@ import {
   date,
   boolean,
   timestamp,
+  unique
 } from "drizzle-orm/pg-core";
 // DEPARTMENTS
 export const departments = pgTable("departments", {
@@ -46,7 +47,7 @@ export const roles = pgTable("roles", {
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
   name: varchar("name"),
-  username: varchar("username").notNull(),
+  username: varchar("username").notNull().unique(),
   password: varchar("password"),
   roleId: uuid("role_id").references(() => roles.id),
   isDelete: timestamp("is_delete", {
