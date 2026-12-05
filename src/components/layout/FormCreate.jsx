@@ -1,3 +1,6 @@
+"use client";
+
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -16,11 +19,14 @@ const items = [
 ];
 
 export default function Form({ title = "Judul" }) {
+  const router = useRouter();
   return (
     <div className="flex flex-col gap-5">
       <Button
         variant="outline"
-        className="border-stone-700 px-8 w-fit rounded-2xl">
+        onClick={() => router.back()}
+        className="border-stone-700 px-8 w-fit rounded-2xl"
+      >
         Back
       </Button>
       <h1 className="text-3xl text-stone-700 font-bold dark:text-white">
@@ -54,10 +60,16 @@ export default function Form({ title = "Judul" }) {
             </Select>
           </Field>
           <Field orientation="horizontal" className="justify-end gap-2">
-            <Button type="button" className="bg-yellow-400 px-7 py-4 rounded-2xl">
+            <Button
+              type="button"
+              className="bg-yellow-400 px-7 py-4 rounded-2xl"
+            >
               Cancel
             </Button>
-            <Button type="submit" className="bg-green-600 px-10 py-4 rounded-2xl">
+            <Button
+              type="submit"
+              className="bg-green-600 px-10 py-4 rounded-2xl"
+            >
               Create Data
             </Button>
           </Field>

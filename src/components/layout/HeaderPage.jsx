@@ -23,7 +23,9 @@ export default function Header({
   title = "Judul",
   desc = "Deskripsi",
   showSearch = false,
-  createTo
+  createTo,
+  createMode = "navigate",
+  addPopup,
 }) {
   const router = useRouter();
   return (
@@ -32,7 +34,9 @@ export default function Header({
         <h1 className="font-bold mb-1">{title}</h1>
         <p className="text-base">{desc}</p>
       </div>
-      <div className={`flex w-full ${showSearch ? "justify-between" : "justify-end"}`}>
+      <div
+        className={`flex w-full ${showSearch ? "justify-between" : "justify-end"}`}
+      >
         {showSearch && (
           <div className="flex gap-3">
             <Input className="w-full" placeholder="Search" />
@@ -52,7 +56,15 @@ export default function Header({
             </Select>
           </div>
         )}
-        <Button className="bg-green-600 px-7 rounded-2xl" onClick={() => router.push(createTo)}>Create data</Button>
+        {createMode === "dialog" ? (
+          <Button className="bg-green-600 px-7 rounded-2xl" onClick={addPopup}>Create data</Button>
+        ) : (
+          <div onClick={() => router.push(createTo)}>
+            <Button className="bg-green-600 px-7 rounded-2xl">
+              Create data
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );
