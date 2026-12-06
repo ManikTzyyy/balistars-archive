@@ -28,7 +28,7 @@ export default function DepartmentPage() {
   function openDialog() {
     setOpen(true);
   }
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [department, setDepartment] = useState([]);
   async function fetchData() {
     setIsLoading(true);
@@ -38,6 +38,7 @@ export default function DepartmentPage() {
       setDepartment(response.data);
     } catch (error) {
       console.log(error);
+      toast.error("Error fetch data", { description: error.message });
      
     } finally {
       setIsLoading(false);

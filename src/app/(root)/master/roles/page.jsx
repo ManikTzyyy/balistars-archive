@@ -28,7 +28,7 @@ export default function RolePage() {
   function openDialog() {
     setOpen(true);
   }
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [role, setRole] = useState([]);
   async function fetchData() {
     setIsLoading(true);
@@ -38,7 +38,7 @@ export default function RolePage() {
       setRole(response.data);
     } catch (error) {
       console.log(error);
-     
+      toast.error("Error fetch data", { description: error.message });
     } finally {
       setIsLoading(false);
     }
@@ -113,15 +113,13 @@ export default function RolePage() {
             <Button
               className="rounded-2xl"
               variant="outline"
-              onClick={() => setOpen(false)}
-            >
+              onClick={() => setOpen(false)}>
               Cancel
             </Button>
 
             <Button
               className="bg-green-600 rounded-2xl"
-              onClick={() => setOpen(false)}
-            >
+              onClick={() => setOpen(false)}>
               Create Data
             </Button>
           </DialogFooter>

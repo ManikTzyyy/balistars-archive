@@ -11,9 +11,10 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { IconPencil, IconTrash } from "@tabler/icons-react";
 import { useState, useEffect } from "react";
+import { toast } from "sonner";
 
 export default function UserPage() {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [user, setUser] = useState([]);
   async function fetchData() {
     setIsLoading(true);
@@ -22,6 +23,7 @@ export default function UserPage() {
       const response = await res.json();
       setUser(response.data);
     } catch (error) {
+      toast.error("Error fetch data", { description: error.message });
       console.log(error);
     } finally {
       setIsLoading(false);
