@@ -16,8 +16,6 @@ const getUsers = async ({ page = 1, limit = 10, search = "" } = {}) => {
     );
   }
 
-  console.log(conditions);
-
   const data = await db
     .select({
       id: users.id,

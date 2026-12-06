@@ -23,19 +23,19 @@ import { toast } from "sonner";
 import { IconPencil, IconTrash } from "@tabler/icons-react";
 import { useState, useEffect } from "react";
 
-export default function DepartmentPage() {
+export default function RolePage() {
   const [open, setOpen] = useState(false);
   function openDialog() {
     setOpen(true);
   }
   const [isLoading, setIsLoading] = useState(false);
-  const [department, setDepartment] = useState([]);
+  const [role, setRole] = useState([]);
   async function fetchData() {
     setIsLoading(true);
     try {
-      const res = await fetch("/api/departments");
+      const res = await fetch("/api/roles");
       const response = await res.json();
-      setDepartment(response.data);
+      setRole(response.data);
     } catch (error) {
       console.log(error);
      
@@ -46,7 +46,6 @@ export default function DepartmentPage() {
   useEffect(() => {
     fetchData();
   }, []);
-  console.log(department);
 
   return (
     <>
@@ -55,7 +54,7 @@ export default function DepartmentPage() {
           addPopup={() => {
             openDialog();
           }}
-          title="DEPARTMENTS"
+          title="USER ROLES"
           desc="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers"
           createMode="dialog"
         />
@@ -77,14 +76,14 @@ export default function DepartmentPage() {
                   </div>
                 </TableCell>
               </TableRow>
-            ) : department.length <= 0 ? (
+            ) : role.length <= 0 ? (
               <TableRow>
                 <TableCell colSpan={2} className="text-center">
                   No data available
                 </TableCell>
               </TableRow>
             ) : (
-              department.map((e) => (
+              role.map((e) => (
                 <TableRow key={e.id}>
                   <TableCell className="w-5/6">{e.name}</TableCell>
                   <TableCell>
@@ -102,20 +101,29 @@ export default function DepartmentPage() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>CREATE DEPARTMENT</DialogTitle>
+            <DialogTitle>CREATE ROLE</DialogTitle>
           </DialogHeader>
 
           <div>
-            <Label className="mb-2">Department Name</Label>
-            <Input placeholder="Enter department name" />
+            <Label className="mb-2">Role</Label>
+            <Input placeholder="Enter role" />
           </div>
 
           <DialogFooter>
-            <Button className="rounded-2xl" variant="outline" onClick={() => setOpen(false)}>
+            <Button
+              className="rounded-2xl"
+              variant="outline"
+              onClick={() => setOpen(false)}
+            >
               Cancel
             </Button>
 
-            <Button className="bg-green-600 rounded-2xl" onClick={() => setOpen(false)}>Create Data</Button>
+            <Button
+              className="bg-green-600 rounded-2xl"
+              onClick={() => setOpen(false)}
+            >
+              Create Data
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
