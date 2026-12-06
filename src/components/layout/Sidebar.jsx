@@ -28,9 +28,9 @@ const Sidebar = () => {
     {
       group: "Master",
       submenu: [
-        { label: "user", icon: <IconUser />, link: "/" },
-        { label: "User Role", icon: <IconUserKey />, link: "/" },
-        { label: "Department", icon: <IconBriefcase />, link: "/" },
+        { label: "user", icon: <IconUser />, link: "/user" },
+        { label: "User Role", icon: <IconUserKey />, link: "/role" },
+        { label: "Department", icon: <IconBriefcase />, link: "/department" },
       ],
     },
   ];
