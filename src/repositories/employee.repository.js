@@ -80,4 +80,15 @@ const updateEmployees = async (id, body) => {
   return result[0] ?? null;
 };
 
-export { getEmployees, createEmployees, updateEmployees };
+const deleteEmployees = async (id) => {
+  const result = await db
+    .update(employees)
+    .set({
+      isDelete: new Date(),
+    })
+    .where(and(eq(employees.id, id), isNull(employees.isDelete)))
+    .returning();
+  return result[0];
+};
+
+export { getEmployees, createEmployees, updateEmployees, deleteEmployees };
