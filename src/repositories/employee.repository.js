@@ -24,7 +24,7 @@ const getEmployees = async ({ page = 1, limit = 10, search = "" } = {}) => {
       gender: employees.gender,
       phone: employees.phone,
       email: employees.email,
-      departmend_id: employees.departmentId,
+      department: { id: departments.id, name: departments.name },
       date_join: employees.dateJoin,
       status: employees.status,
       isDelete: employees.isDelete,
@@ -59,7 +59,7 @@ const createEmployees = async (body) => {
       fullname: body.fullname,
       address: body.address,
       gender: body.gender,
-      phone : body.phone,
+      phone: body.phone,
       email: body.email,
       departmentId: body.departmend_id,
       dateJoin: body.date_join,
@@ -70,4 +70,14 @@ const createEmployees = async (body) => {
   return res;
 };
 
-export { getEmployees, createEmployees };
+const updateEmployees = async (id, body) => {
+  const result = await db
+    .update(employees)
+    .set(body)
+    .where(and(eq(employees.id, id), isNull(employees.isDelete)))
+    .returning();
+
+  return result[0] ?? null;
+};
+
+export { getEmployees, createEmployees, updateEmployees };
