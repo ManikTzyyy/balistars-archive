@@ -26,6 +26,10 @@ export default function Header({
   createTo,
   createMode = "navigate",
   addPopup,
+  search,
+  setSearch,
+  limit,
+  setLimit,
 }) {
   const router = useRouter();
   return (
@@ -39,8 +43,13 @@ export default function Header({
       >
         {showSearch && (
           <div className="flex gap-3">
-            <Input className="w-full" placeholder="Search" />
-            <Select defaultValue={10} items={items}>
+            <Input
+              className="w-full"
+              placeholder="Search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <Select value={String(limit)} onValueChange={setLimit}>
               <SelectTrigger className="w-fit max-w-48">
                 <SelectValue />
               </SelectTrigger>
@@ -57,7 +66,9 @@ export default function Header({
           </div>
         )}
         {createMode === "dialog" ? (
-          <Button className="bg-green-600 px-7 rounded-2xl" onClick={addPopup}>Create data</Button>
+          <Button className="bg-green-600 px-7 rounded-2xl" onClick={addPopup}>
+            Create data
+          </Button>
         ) : (
           <div onClick={() => router.push(createTo)}>
             <Button className="bg-green-600 px-7 rounded-2xl">

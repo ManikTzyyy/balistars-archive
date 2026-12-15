@@ -101,4 +101,23 @@ const deleteUsers = async (id) => {
   return result[0];
 };
 
-export { getUsers, createUsers, updateUsers, deleteUsers };
+const getUserById = async (id) => {
+  const result = await db
+    .select({
+      id: users.id,
+      name: users.name,
+      username: users.username,
+      roleId: users.roleId,
+    })
+    .from(users)
+    .where(
+      and(
+        eq(users.id, id),
+        isNull(users.isDelete)
+      )
+    );
+
+  return result[0];
+};
+
+export { getUsers, createUsers, updateUsers, deleteUsers, getUserById };

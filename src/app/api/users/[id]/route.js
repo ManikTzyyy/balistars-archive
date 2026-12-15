@@ -1,5 +1,5 @@
 import { editUser } from "@/services/user.services";
-import { deleteUsers } from "@/repositories/user.repository";
+import { deleteUsers, getUserById } from "@/repositories/user.repository";
 import { validateUpdateUser } from "@/services/user.services";
 
 export async function PUT(req, { params }) {
@@ -76,6 +76,39 @@ export async function DELETE(req, { params }) {
       {
         success: false,
         message: "Failed to delete user",
+      },
+      { status: 500 },
+    );
+  }
+}
+
+export async function GET(req, { params }) {
+  try {
+    const { id } = await params;
+
+    const data = await getUserById(id);
+
+    if (!data) {
+      return Response.json(
+        {
+          success: false,
+          message: "User not found",
+        },
+        { status: 404 },
+      );
+    }
+
+    return Response.json({
+      success: true,
+      message: "User found",
+      data,
+    });
+  } catch (error) {
+    console.error("get user error:", error);
+    return Response.json(
+      {
+        success: false,
+        message: "Failed to find user",
       },
       { status: 500 },
     );

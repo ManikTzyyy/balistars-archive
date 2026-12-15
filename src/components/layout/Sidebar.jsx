@@ -19,7 +19,7 @@ const Sidebar = () => {
     {
       group: "Menu",
       submenu: [
-        { label: "Employee", icon: <IconUserSquare />, link: "/" },
+        { label: "Employee", icon: <IconUserSquare />, link: "/menu/employees" },
         { label: "Documents", icon: <IconFileInvoice />, link: "/" },
         { label: "Rule", icon: <IconScale />, link: "/" },
         { label: "Inventory", icon: <IconClipboard />, link: "/" },
